@@ -56,6 +56,7 @@ jobs:
         run: |
           cd libxpm\windows\${{steps.virtuals.outputs.vs}}
           xcopy ..\..\include\X11\* ..\..\..\install\include\X11\*
+          copy ..\..\src\simx.h ..\..\..\install\include\X11\simx.h
           xcopy "..\builds\${{steps.virtuals.outputs.msarch}}\Static Release\libxpm_a.*" ..\..\..\install\lib\*
       - name: Copy license files
         run: |
