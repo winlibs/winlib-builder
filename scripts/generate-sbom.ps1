@@ -249,7 +249,7 @@ function Get-PatchedBuild {
 
     $patchedBuilds = ConvertTo-Array (Get-JsonProperty $Entry 'patchedBuilds')
     foreach ($patchedBuild in $patchedBuilds) {
-        $tags = ConvertTo-Array (Get-JsonProperty $patchedBuild 'tags')
+        $tags = @(ConvertTo-Array (Get-JsonProperty $patchedBuild 'tags'))
         $tag = Get-JsonProperty $patchedBuild 'tag'
         if ($null -ne $tag) {
             $tags += $tag
@@ -270,7 +270,7 @@ function Get-PatchedBuild {
     $versionMatch = $null
     $versionMetadata = Get-JsonProperty $Entry 'version'
     foreach ($patchedBuild in $patchedBuilds) {
-        $tags = ConvertTo-Array (Get-JsonProperty $patchedBuild 'tags')
+        $tags = @(ConvertTo-Array (Get-JsonProperty $patchedBuild 'tags'))
         $tag = Get-JsonProperty $patchedBuild 'tag'
         if ($null -ne $tag) {
             $tags += $tag

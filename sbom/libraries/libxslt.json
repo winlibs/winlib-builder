@@ -19,7 +19,9 @@
   "patchedBuilds": [
     {
       "tag": "libxslt-1.1.43-2",
-      "tags": ["libxslt-1.1.43-3"],
+      "tags": [
+        "libxslt-1.1.43-3"
+      ],
       "upstream": {
         "repository": "GNOME/libxslt",
         "tag": "v1.1.43",
@@ -70,6 +72,18 @@
           ]
         }
       ]
+    },
+    {
+      "tag": "libxslt-1.1.45-1",
+      "upstream": {
+        "repository": "GNOME/libxslt",
+        "tag": "v1.1.45",
+        "version": "1.1.45"
+      },
+      "fork": {
+        "repository": "winlibs/libxslt",
+        "tag": "libxslt-1.1.45-1"
+      }
     }
   ]
 }

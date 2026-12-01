@@ -1004,7 +1004,9 @@
     },
     {
       "tag": "libxml2-2.10.4-9",
-      "tags": ["libxml2-2.10.4-10"],
+      "tags": [
+        "libxml2-2.10.4-10"
+      ],
       "upstream": {
         "repository": "GNOME/libxml2",
         "tag": "v2.10.4",
@@ -1300,7 +1302,9 @@
     },
     {
       "tag": "libxml2-2.11.9-8",
-      "tags": ["libxml2-2.11.9-9"],
+      "tags": [
+        "libxml2-2.11.9-9"
+      ],
       "upstream": {
         "repository": "GNOME/libxml2",
         "tag": "v2.11.9",
@@ -1560,6 +1564,18 @@
           "justification": "inline_mitigations_already_exist"
         }
       ]
+    },
+    {
+      "tag": "libxml2-2.15.4-1",
+      "upstream": {
+        "repository": "GNOME/libxml2",
+        "tag": "v2.15.4",
+        "version": "2.15.4"
+      },
+      "fork": {
+        "repository": "winlibs/libxml2",
+        "tag": "libxml2-2.15.4-1"
+      }
     }
   ]
 }
