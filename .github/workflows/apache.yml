@@ -6,11 +6,15 @@ on:
       version:
         description: apache/httpd ref to build
         required: true
+      revision:
+        description: Optional numeric SDK rebuild revision
+        required: false
       php:
         description: PHP version to build for
         required: true
       vcpkg:
-        description: Optional vcpkg commit for reproducing published dependencies
+        description: vcpkg commit to use for Apache dependencies
+        default: 98d7375b79be7551ac3db6fbe668a08da9b1cac5
         required: false
 env:
   APR_ICONV_VERSION: 1.2.2
@@ -48,6 +52,8 @@ jobs:
 
       - name: Determine apache build profile
         id: httpd_profile
+        env:
+          APACHE_REVISION: ${{ inputs.revision }}
         run: pwsh -File winlib-builder/scripts/apache/determine-build-profile.ps1
 
       - name: Compute virtual inputs
@@ -165,7 +171,7 @@ jobs:
         run: >
           .\winlib-builder\scripts\generate-sbom.ps1
           -Library apache
-          -Version '${{ github.event.inputs.version }}'
+          -Version '${{ steps.httpd_profile.outputs.package_version }}'
           -InstallRoot 'install'
           -Vs '${{ steps.virtuals.outputs.vs }}'
           -Arch '${{ matrix.arch }}'
@@ -174,5 +180,5 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: apache-${{ env.APACHE_VERSION }}-${{ steps.virtuals.outputs.vs }}-${{ matrix.arch }}
+          name: apache-${{ steps.httpd_profile.outputs.package_version }}-${{ steps.virtuals.outputs.vs }}-${{ matrix.arch }}
           path: install

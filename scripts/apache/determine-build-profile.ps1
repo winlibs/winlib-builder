@@ -44,6 +44,15 @@ $pcreFlags = if ($supportsPcre2) { '-DHAVE_PCRE2' } else { '' }
 # details that can disappear in future refactors.
 $disableOpenSsl = if ($httpdVersion -ge [version] '2.4.59') { 'FALSE' } else { 'TRUE' }
 
+$packageVersion = $env:APACHE_VERSION
+if ($env:APACHE_REVISION) {
+    if ($env:APACHE_REVISION -cnotmatch '^[1-9][0-9]*$') {
+        throw 'Apache SDK revision must be a positive integer.'
+    }
+    $packageVersion = "$packageVersion-$env:APACHE_REVISION"
+}
+
+"package_version=$packageVersion" | Add-Content -Path $env:GITHUB_OUTPUT
 "supports_pcre2=$($supportsPcre2.ToString().ToLowerInvariant())" | Add-Content -Path $env:GITHUB_OUTPUT
 "httpd_version=$httpdVersion" | Add-Content -Path $env:GITHUB_OUTPUT
 "pcre_package=$pcrePackage" | Add-Content -Path $env:GITHUB_OUTPUT

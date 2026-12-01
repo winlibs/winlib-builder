@@ -11,11 +11,6 @@ $luaPort = 'C:/vcpkg/ports/lua/portfile.cmake'
 (Get-Content $luaPort -Raw).Replace('URLS "https://www.lua.org/ftp/lua-${VERSION}.tar.gz"',
     'URLS "https://distfiles.alpinelinux.org/distfiles/edge/lua-${VERSION}.tar.gz" "https://www.lua.org/ftp/lua-${VERSION}.tar.gz"') | Set-Content $luaPort
 
-# Both linkage variants must use the same overlay sources.
-# The overlay versions invalidate vcpkg's older binary cache entries.
-$env:VCPKG_OVERLAY_PORTS = Join-Path $PSScriptRoot 'vcpkg-ports'
-"VCPKG_OVERLAY_PORTS=$env:VCPKG_OVERLAY_PORTS" | Add-Content $env:GITHUB_ENV
-
 if ($Arch -eq 'arm64') {
     $overlay = Join-Path $env:RUNNER_TEMP 'winlib-vcpkg-triplets'
     New-Item $overlay -ItemType Directory -Force | Out-Null
