@@ -5,7 +5,7 @@ diff --git a/build/cmake/lib/CMakeLists.txt b/build/cmake/lib/CMakeLists.txt
 index 4e902a1f..d8860c2c 100644
 --- a/build/cmake/lib/CMakeLists.txt
 +++ b/build/cmake/lib/CMakeLists.txt
-@@ -204,7 +204,7 @@ if (ZSTD_BUILD_SHARED)
+@@ -204,6 +204,6 @@ if (ZSTD_BUILD_SHARED)
      set_target_properties(
              libzstd_shared
              PROPERTIES
@@ -13,7 +13,6 @@ index 4e902a1f..d8860c2c 100644
 +            OUTPUT_NAME libzstd
              VERSION ${ZSTD_FULL_VERSION}
              SOVERSION ${zstd_VERSION_MAJOR})
-             
 @@ -234,7 +234,7 @@ if (ZSTD_BUILD_STATIC)
              libzstd_static
              PROPERTIES
