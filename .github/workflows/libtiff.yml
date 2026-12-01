@@ -15,6 +15,11 @@ on:
         description: the series stability
         required: false
         default: staging
+      destination:
+        description: Primary download location recorded in the SBOM
+        type: choice
+        default: php
+        options: [php, pecl]
       workflow_run_ids:
         description: Comma-separated winlib-builder workflow run IDs to download dependency artifacts from
         required: false
@@ -194,6 +199,7 @@ jobs:
           -Vs '${{ steps.virtuals.outputs.vs }}'
           -Arch '${{ matrix.arch }}'
           -PhpVersion '${{ inputs.php }}'
+          -DownloadLocation '${{ inputs.destination == 'pecl' && format('https://downloads.php.net/~windows/pecl/deps/libtiff-{0}-{1}-{2}.zip', steps.version.outputs.value, steps.virtuals.outputs.vs, matrix.arch) || '' }}'
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
