@@ -1,11 +1,14 @@
 name: Build librabbitmq-c
-run-name: "Build librabbitmq-${{ inputs['librabbitmq-c-ref'] }} for PHP ${{ inputs.php }}"
+run-name: "Build librabbitmq-${{ inputs['librabbitmq-c-ref'] }}${{ inputs.revision && format('-{0}', inputs.revision) || '' }} for PHP ${{ inputs.php }}"
 on:
   workflow_dispatch:
     inputs:
       librabbitmq-c-ref:
         description: librabbitmq-c git reference to build
         required: true
+      revision:
+        description: Optional positive Winlibs rebuild revision for PHP series builds
+        required: false
       php:
         description: PHP version to build for
         required: true
@@ -118,22 +121,35 @@ jobs:
         shell: cmd
         run: xcopy rabbitmq-c\LICENSE build\install\share\licenses\librabbitmq-c\*
 
+      - name: Normalize version
+        id: version
+        shell: pwsh
+        env:
+          SOURCE_REF: ${{ inputs.librabbitmq-c-ref }}
+          REVISION: ${{ inputs.revision }}
+          OPENSSL_VERSION: ${{ inputs.openssl-version }}
+        run: |
+          $version = $env:SOURCE_REF -replace '^v', ''
+          if ($env:REVISION) {
+            if ($env:REVISION -notmatch '^[1-9][0-9]*$' -or $env:OPENSSL_VERSION -ne 'series') {
+              throw 'A rebuild revision requires a positive integer and PHP series OpenSSL.'
+            }
+            $version = "$version-$env:REVISION"
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
       - name: Generate SBOMs
         shell: pwsh
         run: >
           .\winlib-builder\scripts\generate-sbom.ps1
           -Library librabbitmq-c
-          -Version '${{ inputs.librabbitmq-c-ref }}'
+          -Version '${{ steps.version.outputs.version }}'
           -InstallRoot 'build/install'
           -Vs '${{ steps.virtuals.outputs.vs }}'
           -Arch '${{ matrix.arch }}'
           -PhpVersion '${{ inputs.php }}'
+          -DownloadLocation '${{ inputs.openssl-version == 'series' && format('https://downloads.php.net/~windows/pecl/deps/librabbitmq-{0}-{1}-{2}.zip', steps.version.outputs.version, steps.virtuals.outputs.vs, matrix.arch) || '' }}'
           -DependencyRoot 'deps'
-
-      - name: Normalize version
-        id: version
-        shell: pwsh
-        run: echo "version=$('${{ inputs.librabbitmq-c-ref }}' -replace '^v')" >> $env:GITHUB_OUTPUT
 
       - name: Upload build artifact for VS16
         if: ${{ steps.virtuals.outputs.vs == 'vs16' && inputs.openssl-version != 'series' }}

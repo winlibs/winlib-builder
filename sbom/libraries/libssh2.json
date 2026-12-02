@@ -561,6 +561,7 @@
     },
     {
       "tag": "libssh2-1.11.1-10",
+      "tags": ["libssh2-1.11.1-13"],
       "upstream": {
         "repository": "libssh2/libssh2",
         "tag": "libssh2-1.11.1",
@@ -676,6 +677,7 @@
     },
     {
       "tag": "libssh2-1.11.1-11",
+      "tags": ["libssh2-1.11.1-14"],
       "upstream": {
         "repository": "libssh2/libssh2",
         "tag": "libssh2-1.11.1",
@@ -791,6 +793,7 @@
     },
     {
       "tag": "libssh2-1.11.1-9",
+      "tags": ["libssh2-1.11.1-12"],
       "upstream": {
         "repository": "libssh2/libssh2",
         "tag": "libssh2-1.11.1",

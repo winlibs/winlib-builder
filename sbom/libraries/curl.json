@@ -40,7 +40,7 @@
     },
     {
       "tag": "libcurl-8.23.0-1",
-      "tags": ["libcurl-8.23.0-3"],
+      "tags": ["libcurl-8.23.0-3", "libcurl-8.23.0-5"],
       "upstream": {
         "repository": "curl/curl",
         "tag": "curl-8_23_0",
@@ -63,7 +63,7 @@
     },
     {
       "tag": "libcurl-8.23.0-2",
-      "tags": ["libcurl-8.23.0-4"],
+      "tags": ["libcurl-8.23.0-4", "libcurl-8.23.0-6"],
       "upstream": {
         "repository": "curl/curl",
         "tag": "curl-8_23_0",
