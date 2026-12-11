@@ -21,6 +21,11 @@ on:
         type: boolean
         required: false
         default: true
+      ntlm_support:
+        description: Enable NTLM (requires a source tag with NTLM support)
+        type: boolean
+        required: false
+        default: true
 permissions:
   actions: read
   contents: read
@@ -78,7 +83,7 @@ jobs:
             -DCURL_USE_LIBPSL=OFF^
             -DUSE_WIN32_IDN=ON^
             -DCURL_WINDOWS_SSPI=ON^
-            -DCURL_ENABLE_NTLM=ON^
+            -DCURL_ENABLE_NTLM=${{ inputs.ntlm_support && 'ON' || 'OFF' }}^
             -DCURL_ENABLE_SMB=${{ inputs.smb_support && 'ON' || 'OFF' }}^
             -DCURL_DISABLE_MQTT=ON^
             -DCURL_USE_OPENSSL=ON^
@@ -108,12 +113,26 @@ jobs:
         shell: pwsh
         env:
           SMB_SUPPORT: ${{ inputs.smb_support }}
+          NTLM_SUPPORT: ${{ inputs.ntlm_support }}
         run: |
           $env:PATH = "$env:GITHUB_WORKSPACE\deps\bin;$env:PATH"
           $version = & .\install\bin\curl.exe --version
           if ($LASTEXITCODE -ne 0) { throw 'The built curl executable failed to start.' }
           $version | Write-Output
           $protocols = @((($version | Where-Object { $_ -match '^Protocols:' }) -replace '^Protocols:\s*', '') -split '\s+')
+          $features = @((($version | Where-Object { $_ -match '^Features:' }) -replace '^Features:\s*', '') -split '\s+')
+          foreach ($required in @('http', 'https', 'ftp', 'ftps', 'scp', 'sftp', 'ldap', 'ldaps')) {
+            if ($required -notin $protocols) { throw "Missing protocol: $required" }
+          }
+          foreach ($required in @('SSPI', 'SPNEGO', 'SSL', 'HTTP2', 'brotli', 'zstd', 'libz')) {
+            if ($required -notin $features) { throw "Missing feature: $required" }
+          }
+          if ($env:NTLM_SUPPORT -eq 'true' -and 'NTLM' -notin $features) {
+            throw 'The built curl must support NTLM.'
+          }
+          if ($env:NTLM_SUPPORT -ne 'true' -and 'NTLM' -in $features) {
+            throw 'The built curl must not advertise NTLM when disabled.'
+          }
           if ($env:SMB_SUPPORT -eq 'true') {
             if ('smb' -notin $protocols -or 'smbs' -notin $protocols) {
               throw 'The built curl must support both SMB and SMBS.'

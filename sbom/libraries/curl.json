@@ -83,6 +83,29 @@
           "detail": "Backports upstream curl commit 18a926eca1a885f623eea33fd042a68e781dee40 in the Winlibs source to make TLS session peer-key fields unambiguous."
         }
       ]
+    },
+    {
+      "tag": "libcurl-8.24.0-1",
+      "tags": ["libcurl-8.24.0-2"],
+      "upstream": {
+        "repository": "curl/curl",
+        "tag": "curl-8_24_0",
+        "version": "8.24.0"
+      },
+      "fork": {
+        "repository": "winlibs/curl",
+        "tag": "libcurl-8.24.0-1"
+      },
+      "patches": [
+        {
+          "url": "https://github.com/winlibs/curl/commit/a377e5d518955d46c232cb9b88fc570ec2e6b667.patch",
+          "detail": "Reverses upstream SMB removal 7bbaf2fffd947a1b7d1b96993caf00b9452200bd with 8.24.0 connection API adjustments and the shared NTLM cryptographic primitives required by SMB1/SMBS."
+        },
+        {
+          "url": "https://github.com/winlibs/curl/commit/71b613fb0d19ae8f71c4bb1915cf48aadb2ad470.patch",
+          "detail": "Reverses upstream NTLM removal d2f86ea6327d3d2363a46b5c3afe16aa5b01aaa7 on top of SMB support, adapts authentication and HMAC/MD5 interfaces to 8.24.0, and retains upstream TLS hostname verification."
+        }
+      ]
     }
   ]
 }
